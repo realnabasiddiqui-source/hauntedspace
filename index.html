@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HauntedSpace — An immersive horror movie experience with antigravity visuals. Browse The Conjuring, Sinister, The Shining, and more.">
+    <title>HauntedSpace — Enter the Void</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;500;600;700&family=Nosifer&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== GHOST PARTICLE CANVAS ========== -->
+    <canvas id="ghostCanvas"></canvas>
+
+    <!-- ========== FOG OVERLAY ========== -->
+    <div class="fog-overlay"></div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <header id="navbar">
+        <nav class="nav-container">
+            <a href="#" class="logo" data-text="HauntedSpace">
+                <span class="logo-icon">👻</span>
+                <span class="logo-text">Haunted<span class="logo-accent">Space</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#featured" class="nav-link">Featured</a></li>
+                <li><a href="#top-picks" class="nav-link">Top Picks</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <button class="cta-btn" id="ctaBtn">
+                <span class="btn-ghost">🔮</span> Join the Darkness
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-vignette"></div>
+            <div class="hero-fog hero-fog--1"></div>
+            <div class="hero-fog hero-fog--2"></div>
+        </div>
+        <div class="hero-content reveal">
+            <p class="hero-subtitle glitch-mini" data-text="⧫ ABANDON ALL HOPE ⧫">⧫ ABANDON ALL HOPE ⧫</p>
+            <h1 class="hero-title glitch-text" data-text="HauntedSpace">HauntedSpace</h1>
+            <p class="hero-desc">Drift through the darkest corridors of cinema. <br>Where gravity fails and terror floats eternal.</p>
+            <div class="hero-actions">
+                <a href="#featured" class="btn btn-primary">
+                    <span>Explore the Void</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                </a>
+                <a href="#top-picks" class="btn btn-ghost-outline">
+                    <span>Top Picks</span>
+                </a>
+            </div>
+            <!-- Floating Horror Icons -->
+            <div class="floating-icons">
+                <span class="float-icon float-icon--1">🕯️</span>
+                <span class="float-icon float-icon--2">💀</span>
+                <span class="float-icon float-icon--3">🦇</span>
+                <span class="float-icon float-icon--4">👁️</span>
+                <span class="float-icon float-icon--5">🕸️</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to descend</span>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED MOVIES SECTION ========== -->
+    <section id="featured" class="section featured-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-tag">👁️ THE COLLECTION</p>
+                <h2 class="section-title glitch-text" data-text="Featured Horrors">Featured Horrors</h2>
+                <p class="section-desc">Six films that redefined terror. Hover to peer into the abyss.</p>
+            </div>
+
+            <div class="movie-grid">
+                <!-- Movie Card 1: The Conjuring -->
+                <div class="movie-card reveal" data-sound="whisper" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-conjuring">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">🏚️</div>
+                                <h3 class="poster-title">The Conjuring</h3>
+                                <p class="poster-year">2013</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">9.2</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>The Conjuring</h3>
+                            <p class="card-meta">2013 · R · 1h 52m</p>
+                            <p class="card-synopsis">Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse.</p>
+                            <div class="card-tags">
+                                <span class="tag">Supernatural</span>
+                                <span class="tag">Haunting</span>
+                                <span class="tag">Demons</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 2: Sinister -->
+                <div class="movie-card reveal" data-sound="creak" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-sinister">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">🎬</div>
+                                <h3 class="poster-title">Sinister</h3>
+                                <p class="poster-year">2012</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.5</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Sinister</h3>
+                            <p class="card-meta">2012 · R · 1h 50m</p>
+                            <p class="card-synopsis">A true-crime writer discovers a box of mysterious Super 8 home movies that put his family in danger.</p>
+                            <div class="card-tags">
+                                <span class="tag">Found Footage</span>
+                                <span class="tag">Occult</span>
+                                <span class="tag">Bughuul</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 3: Paranormal Activity -->
+                <div class="movie-card reveal" data-sound="static" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-paranormal">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">📹</div>
+                                <h3 class="poster-title">Paranormal Activity</h3>
+                                <p class="poster-year">2007</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.0</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Paranormal Activity</h3>
+                            <p class="card-meta">2007 · R · 1h 26m</p>
+                            <p class="card-synopsis">A young couple is haunted by a supernatural presence in their suburban home, captured through security cameras.</p>
+                            <div class="card-tags">
+                                <span class="tag">Found Footage</span>
+                                <span class="tag">Demons</span>
+                                <span class="tag">Suspense</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 4: The Shining -->
+                <div class="movie-card reveal" data-sound="whisper" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-shining">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">🪓</div>
+                                <h3 class="poster-title">The Shining</h3>
+                                <p class="poster-year">1980</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">9.5</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>The Shining</h3>
+                            <p class="card-meta">1980 · R · 2h 26m</p>
+                            <p class="card-synopsis">A family heads to an isolated hotel for the winter where a sinister presence influences the father into violence.</p>
+                            <div class="card-tags">
+                                <span class="tag">Psychological</span>
+                                <span class="tag">Kubrick</span>
+                                <span class="tag">Classic</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 5: Insidious -->
+                <div class="movie-card reveal" data-sound="creak" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-insidious">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">👤</div>
+                                <h3 class="poster-title">Insidious</h3>
+                                <p class="poster-year">2010</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.3</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Insidious</h3>
+                            <p class="card-meta">2010 · PG-13 · 1h 43m</p>
+                            <p class="card-synopsis">A family discovers that dark spirits have targeted their comatose son, trapping him in a realm called The Further.</p>
+                            <div class="card-tags">
+                                <span class="tag">Astral</span>
+                                <span class="tag">The Further</span>
+                                <span class="tag">Spirits</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 6: The Ring -->
+                <div class="movie-card reveal" data-sound="static" data-tilt>
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="poster-visual poster-ring">
+                                <div class="poster-overlay"></div>
+                                <div class="poster-icon">📺</div>
+                                <h3 class="poster-title">The Ring</h3>
+                                <p class="poster-year">2002</p>
+                            </div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.7</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>The Ring</h3>
+                            <p class="card-meta">2002 · PG-13 · 1h 55m</p>
+                            <p class="card-synopsis">A journalist investigates a mysterious videotape which seems to cause the death of anyone who watches it within seven days.</p>
+                            <div class="card-tags">
+                                <span class="tag">Curse</span>
+                                <span class="tag">J-Horror</span>
+                                <span class="tag">Mystery</span>
+                            </div>
+                            <button class="watch-btn">▶ Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TOP PICKS CAROUSEL ========== -->
+    <section id="top-picks" class="section top-picks-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-tag">🔥 CURATED FOR YOU</p>
+                <h2 class="section-title glitch-text" data-text="Top Picks">Top Picks</h2>
+                <p class="section-desc">Our handpicked selection of the most terrifying films ever made.</p>
+            </div>
+
+            <div class="carousel-wrapper">
+                <button class="carousel-btn carousel-btn--left" id="carouselLeft" aria-label="Scroll left">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Pick 1 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-hereditary">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">👑</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>Hereditary</h4>
+                            <p>2018 · ★ 9.1</p>
+                        </div>
+                    </div>
+                    <!-- Pick 2 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-getout">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">🧠</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>Get Out</h4>
+                            <p>2017 · ★ 9.3</p>
+                        </div>
+                    </div>
+                    <!-- Pick 3 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-midsommar">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">🌸</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>Midsommar</h4>
+                            <p>2019 · ★ 8.4</p>
+                        </div>
+                    </div>
+                    <!-- Pick 4 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-itfollows">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">🚶</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>It Follows</h4>
+                            <p>2014 · ★ 8.2</p>
+                        </div>
+                    </div>
+                    <!-- Pick 5 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-babadook">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">📖</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>The Babadook</h4>
+                            <p>2014 · ★ 8.0</p>
+                        </div>
+                    </div>
+                    <!-- Pick 6 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-quiet">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">🤫</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>A Quiet Place</h4>
+                            <p>2018 · ★ 8.6</p>
+                        </div>
+                    </div>
+                    <!-- Pick 7 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-us">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">✂️</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>Us</h4>
+                            <p>2019 · ★ 8.1</p>
+                        </div>
+                    </div>
+                    <!-- Pick 8 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-witch">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">🐐</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>The Witch</h4>
+                            <p>2015 · ★ 8.5</p>
+                        </div>
+                    </div>
+                    <!-- Pick 9 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-exorcist">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">✝️</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>The Exorcist</h4>
+                            <p>1973 · ★ 9.4</p>
+                        </div>
+                    </div>
+                    <!-- Pick 10 -->
+                    <div class="pick-card" data-tilt-mini>
+                        <div class="pick-poster pick-rosemary">
+                            <div class="pick-overlay"></div>
+                            <span class="pick-emoji">👶</span>
+                        </div>
+                        <div class="pick-info">
+                            <h4>Rosemary's Baby</h4>
+                            <p>1968 · ★ 9.0</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-btn--right" id="carouselRight" aria-label="Scroll right">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-orb about-orb--1"></div>
+                    <div class="about-orb about-orb--2"></div>
+                    <div class="about-orb about-orb--3"></div>
+                    <div class="about-skull">💀</div>
+                </div>
+                <div class="about-content reveal">
+                    <p class="section-tag">🌑 WHO WE ARE</p>
+                    <h2 class="section-title">About <span class="text-accent">HauntedSpace</span></h2>
+                    <p class="about-text">
+                        HauntedSpace is not just a platform — it's a portal. We curate the most spine-chilling, 
+                        psychologically disturbing, and supernaturally terrifying films ever created. Our antigravity 
+                        interface mimics the disorientation of true fear — where up is down, shadows breathe, 
+                        and nothing stays grounded.
+                    </p>
+                    <p class="about-text">
+                        From the Warren case files of <strong>The Conjuring</strong> to the cursed tapes of 
+                        <strong>The Ring</strong>, every film is handpicked to unsettle, disturb, and haunt you 
+                        long after the credits roll.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-num" data-count="666">0</span>
+                            <span class="stat-label">Films Curated</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" data-count="13">0</span>
+                            <span class="stat-label">Franchises</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" data-count="99">0</span>
+                            <span class="stat-label">Scare Factor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-fog"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="logo-text">Haunted<span class="logo-accent">Space</span></h3>
+                    <p>Where gravity fails and terror floats.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigate</h4>
+                    <a href="#hero">Home</a>
+                    <a href="#featured">Featured</a>
+                    <a href="#top-picks">Top Picks</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Franchises</h4>
+                    <a href="#">The Conjuring Universe</a>
+                    <a href="#">Insidious Series</a>
+                    <a href="#">Paranormal Activity</a>
+                    <a href="#">The Ring / Ringu</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <a href="#">Twitter / X</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Reddit</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 HauntedSpace. All rights reserved. <span class="footer-spooky">You shouldn't have come here.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
